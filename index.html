@@ -82,6 +82,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 18px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .brand {
@@ -90,7 +92,7 @@
       letter-spacing: -0.02em;
     }
 
-    .music-btn {
+    .music-btn, .secondary-btn {
       border: 1.5px solid var(--border);
       background: var(--card);
       color: var(--text);
@@ -227,6 +229,8 @@
       box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
     }
 
+    .primary-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+
     .summary-box {
       background: var(--accent-soft);
       border-radius: 16px;
@@ -258,6 +262,29 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    .share-bar {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1.5px dashed var(--border);
+    }
+
+    .share-result {
+      margin-top: 10px;
+      background: #fff;
+      border: 1.5px solid var(--accent);
+      border-radius: 14px;
+      padding: 12px;
+      word-break: break-all;
+      font-size: 0.9rem;
+    }
+
+    .share-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
     }
 
     /* Birthday theme stages */
@@ -398,87 +425,107 @@
   <div class="container">
     <div class="topbar">
       <div class="brand">🎀 AI Celebration Studio</div>
-      <button type="button" class="music-btn" id="musicToggle">🔇 Soft Music: Off</button>
-    </div>
-
-    <div class="hero">
-      <h1>Create a Cute Surprise Website in Minutes</h1>
-      <p>Enter names, add up to 5 real photos, pick a vibe, and share a private link valid for 48 hours.</p>
-    </div>
-
-    <div class="card">
-      <p class="section-title">1. Choose the occasion</p>
-      <div class="choice-grid">
-        <button type="button" class="choice-btn" id="btnBirthday">
-          <span class="emoji">🎂</span>
-          Birthday
-        </button>
-        <button type="button" class="choice-btn" id="btnValentine">
-          <span class="emoji">🌹</span>
-          Valentine's Day
-        </button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="secondary-btn hidden" id="createNewBtn">+ Create New</button>
+        <button type="button" class="music-btn" id="musicToggle">🔇 Soft Music: Off</button>
       </div>
     </div>
 
-    <div class="card hidden" id="genderCard">
-      <p class="section-title">2. Choose the Birthday atmosphere</p>
-      <div class="choice-grid">
-        <button type="button" class="choice-btn" id="btnGirl">
-          <span class="emoji">🌸</span>
-          Girl (Soft Pink)
-        </button>
-        <button type="button" class="choice-btn" id="btnBoy">
-          <span class="emoji">💙</span>
-          Boy (Cool Blue)
-        </button>
-      </div>
+    <div id="viewerSection" class="card hidden">
+      <div id="viewerStage"></div>
+      <div class="hint" id="viewerExpiry" style="margin-top:12px;"></div>
     </div>
 
-    <form class="card hidden" id="detailsForm">
-      <p class="section-title">3. Personalise your surprise</p>
-
-      <div class="field">
-        <label for="senderName">Your name (Who is sending this?)</label>
-        <input type="text" id="senderName" placeholder="e.g. Rahul" required />
+    <div id="studioSection">
+      <div class="hero">
+        <h1>Create a Cute Surprise Website in Minutes</h1>
+        <p>Enter names, add up to 5 real photos, pick a vibe, and share a private link valid for 48 hours.</p>
       </div>
 
-      <div class="field">
-        <label for="recipientName">Their name (Who is this for?)</label>
-        <input type="text" id="recipientName" placeholder="e.g. Ananya" required />
+      <div class="card">
+        <p class="section-title">1. Choose the occasion</p>
+        <div class="choice-grid">
+          <button type="button" class="choice-btn" id="btnBirthday">
+            <span class="emoji">🎂</span>
+            Birthday
+          </button>
+          <button type="button" class="choice-btn" id="btnValentine">
+            <span class="emoji">🌹</span>
+            Valentine's Day
+          </button>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="photoUpload">Upload photos (optional, max 5 real photos)</label>
-        <input type="file" id="photoUpload" accept="image/*" multiple />
-        <div class="hint">Your real photos stay untouched—we'll arrange them inside cute frames.</div>
-        <div class="photo-preview" id="photoPreview"></div>
+      <div class="card hidden" id="genderCard">
+        <p class="section-title">2. Choose the Birthday atmosphere</p>
+        <div class="choice-grid">
+          <button type="button" class="choice-btn" id="btnGirl">
+            <span class="emoji">🌸</span>
+            Girl (Soft Pink)
+          </button>
+          <button type="button" class="choice-btn" id="btnBoy">
+            <span class="emoji">💙</span>
+            Boy (Cool Blue)
+          </button>
+        </div>
       </div>
 
-      <div class="field">
-        <label for="musicChoice">Background music</label>
-        <select id="musicChoice">
-          <option value="auto-soft">Auto-select pleasant soft instrumental</option>
-          <option value="music-box">Cute Music Box Lullaby</option>
-          <option value="warm-piano">Warm Acoustic Piano</option>
-          <option value="romantic-strings">Soft Romantic Strings</option>
-        </select>
-      </div>
+      <form class="card hidden" id="detailsForm">
+        <p class="section-title">3. Personalise your surprise</p>
 
-      <div class="field">
-        <label for="messageInput">Personal message (optional)</label>
-        <textarea id="messageInput" placeholder="Leave blank and our AI will write a sweet personalised wish for you!"></textarea>
-      </div>
+        <div class="field">
+          <label for="senderName">Your name (Who is sending this?)</label>
+          <input type="text" id="senderName" placeholder="e.g. Rahul" required />
+        </div>
 
-      <button type="submit" class="primary-btn">Continue to Theme Preview Studio →</button>
-    </form>
+        <div class="field">
+          <label for="recipientName">Their name (Who is this for?)</label>
+          <input type="text" id="recipientName" placeholder="e.g. Ananya" required />
+        </div>
 
-    <div class="card hidden" id="previewReadyCard">
-      <p class="section-title">Theme Preview Studio</p>
-      <div class="summary-box" id="summaryContent"></div>
-      <div class="theme-tabs" id="themeTabs"></div>
-      <div id="themeStageContainer"></div>
-      <div class="hint" style="margin-top:12px;">
-        Links created on the full platform remain live for 48 hours and then auto-expire.
+        <div class="field">
+          <label for="photoUpload">Upload photos (optional, max 5 real photos)</label>
+          <input type="file" id="photoUpload" accept="image/*" multiple />
+          <div class="hint" id="photoStatus">Photos are compressed in your browser before saving to D1 (free tier).</div>
+          <div class="photo-preview" id="photoPreview"></div>
+        </div>
+
+        <div class="field">
+          <label for="musicChoice">Background music</label>
+          <select id="musicChoice">
+            <option value="auto-soft">Auto-select pleasant soft instrumental</option>
+            <option value="music-box">Cute Music Box Lullaby</option>
+            <option value="warm-piano">Warm Acoustic Piano</option>
+            <option value="romantic-strings">Soft Romantic Strings</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="messageInput">Personal message (optional)</label>
+          <textarea id="messageInput" placeholder="Leave blank and we'll craft a sweet personalised wish for you!"></textarea>
+        </div>
+
+        <button type="submit" class="primary-btn">Continue to Theme Preview Studio →</button>
+      </form>
+
+      <div class="card hidden" id="previewReadyCard">
+        <p class="section-title">Theme Preview Studio</p>
+        <div class="summary-box" id="summaryContent"></div>
+        <div class="theme-tabs" id="themeTabs"></div>
+        <div id="themeStageContainer"></div>
+
+        <div class="share-bar">
+          <button type="button" class="primary-btn" id="generateLinkBtn">🔗 Create 48-Hour Share Link</button>
+          <div class="share-result hidden" id="shareResult">
+            <div><strong>Shareable Link (expires in 48 hours):</strong></div>
+            <div id="shareUrlText" style="margin-top:4px;"></div>
+            <div class="share-row">
+              <button type="button" class="secondary-btn" id="copyLinkBtn">Copy Link</button>
+              <a class="secondary-btn" id="openLinkBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open Link ↗</a>
+            </div>
+          </div>
+          <div class="hint" id="shareStatus" style="margin-top:8px;"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -490,8 +537,10 @@
       occasion: null,
       gender: null,
       photoUrls: [],
+      compressedPhotos: [],
       activeBirthdayTheme: "cozy-celebration",
-      activeValentineTheme: "rose-garden"
+      activeValentineTheme: "rose-garden",
+      lastPayload: null
     };
     let audioCtx = null;
     let musicTimer = null;
@@ -505,11 +554,23 @@
     const detailsForm = document.getElementById("detailsForm");
     const photoUpload = document.getElementById("photoUpload");
     const photoPreview = document.getElementById("photoPreview");
+    const photoStatus = document.getElementById("photoStatus");
     const previewReadyCard = document.getElementById("previewReadyCard");
     const summaryContent = document.getElementById("summaryContent");
     const themeTabs = document.getElementById("themeTabs");
     const themeStageContainer = document.getElementById("themeStageContainer");
     const musicToggle = document.getElementById("musicToggle");
+    const generateLinkBtn = document.getElementById("generateLinkBtn");
+    const shareResult = document.getElementById("shareResult");
+    const shareUrlText = document.getElementById("shareUrlText");
+    const copyLinkBtn = document.getElementById("copyLinkBtn");
+    const openLinkBtn = document.getElementById("openLinkBtn");
+    const shareStatus = document.getElementById("shareStatus");
+    const viewerSection = document.getElementById("viewerSection");
+    const viewerStage = document.getElementById("viewerStage");
+    const viewerExpiry = document.getElementById("viewerExpiry");
+    const studioSection = document.getElementById("studioSection");
+    const createNewBtn = document.getElementById("createNewBtn");
 
     function burstConfetti() {
       const colors = ["#ff7aa2", "#60a5fa", "#fbbf24", "#34d399", "#f472b6"];
@@ -524,15 +585,43 @@
       }
     }
 
-    function updateThemeClass() {
+    function applyThemeClass(occasion, gender) {
       document.body.className = "";
-      if (state.occasion === "valentine") {
+      if (occasion === "valentine") {
         document.body.classList.add("theme-valentine");
-      } else if (state.occasion === "birthday" && state.gender === "boy") {
+      } else if (occasion === "birthday" && gender === "boy") {
         document.body.classList.add("theme-birthday-boy");
-      } else if (state.occasion === "birthday" && state.gender === "girl") {
+      } else if (occasion === "birthday" && gender === "girl") {
         document.body.classList.add("theme-birthday-girl");
       }
+    }
+
+    function compressImageFile(file, maxSide = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width > height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
     }
 
     btnBirthday.addEventListener("click", () => {
@@ -541,7 +630,7 @@
       btnValentine.classList.remove("active");
       genderCard.classList.remove("hidden");
       detailsForm.classList.toggle("hidden", !state.gender);
-      updateThemeClass();
+      applyThemeClass(state.occasion, state.gender);
     });
 
     btnValentine.addEventListener("click", () => {
@@ -551,7 +640,7 @@
       btnBirthday.classList.remove("active");
       genderCard.classList.add("hidden");
       detailsForm.classList.remove("hidden");
-      updateThemeClass();
+      applyThemeClass(state.occasion, state.gender);
     });
 
     btnGirl.addEventListener("click", () => {
@@ -559,7 +648,7 @@
       btnGirl.classList.add("active");
       btnBoy.classList.remove("active");
       detailsForm.classList.remove("hidden");
-      updateThemeClass();
+      applyThemeClass(state.occasion, state.gender);
     });
 
     btnBoy.addEventListener("click", () => {
@@ -567,23 +656,36 @@
       btnBoy.classList.add("active");
       btnGirl.classList.remove("active");
       detailsForm.classList.remove("hidden");
-      updateThemeClass();
+      applyThemeClass(state.occasion, state.gender);
     });
 
-    photoUpload.addEventListener("change", () => {
+    photoUpload.addEventListener("change", async () => {
       const files = Array.from(photoUpload.files || []).slice(0, 5);
       if ((photoUpload.files || []).length > 5) {
         alert("Maximum 5 photos allowed. Keeping the first 5.");
       }
-      state.photoUrls = files.map((file) => URL.createObjectURL(file));
+      photoStatus.textContent = `Compressing ${files.length} photo(s)...`;
+      state.compressedPhotos = [];
+      state.photoUrls = [];
       photoPreview.innerHTML = "";
-      state.photoUrls.forEach((src) => {
+
+      for (const file of files) {
+        const dataUrl = await compressImageFile(file);
+        state.compressedPhotos.push(dataUrl);
+        state.photoUrls.push(dataUrl);
         const img = document.createElement("img");
         img.className = "photo-thumb";
-        img.alt = "Uploaded preview";
-        img.src = src;
+        img.alt = "Compressed preview";
+        img.src = dataUrl;
         photoPreview.appendChild(img);
-      });
+      }
+
+      const totalKb = Math.round(
+        state.compressedPhotos.reduce((sum, s) => sum + (s.length * 3) / 4, 0) / 1024
+      );
+      photoStatus.textContent = files.length
+        ? `${files.length} photo(s) compressed (~${totalKb} KB total) for free D1 storage.`
+        : "Photos are compressed in your browser before saving to D1 (free tier).";
     });
 
     function renderBirthdayStudio(payload) {
@@ -645,16 +747,28 @@
       const sender = document.getElementById("senderName").value.trim();
       const recipient = document.getElementById("recipientName").value.trim();
       const msg = document.getElementById("messageInput").value.trim();
-      const music = document.getElementById("musicChoice").options[document.getElementById("musicChoice").selectedIndex].text;
+      const musicSelect = document.getElementById("musicChoice");
+      const musicChoice = musicSelect.value;
+      const musicLabel = musicSelect.options[musicSelect.selectedIndex].text;
 
       summaryContent.innerHTML =
         `<strong>From:</strong> ${sender} → <strong>To:</strong> ${recipient}<br>` +
         `<strong>Occasion:</strong> ${state.occasion === "birthday" ? "Birthday (" + state.gender + ")" : "Valentine's Day"}<br>` +
-        `<strong>Photos added:</strong> ${state.photoUrls.length} / 5<br>` +
-        `<strong>Music:</strong> ${music}<br>` +
-        `<strong>Message:</strong> ${msg ? msg : "<em>AI will generate a personalised wish in Phase 5</em>"}`;
+        `<strong>Photos added:</strong> ${state.compressedPhotos.length} / 5<br>` +
+        `<strong>Music:</strong> ${musicLabel}<br>` +
+        `<strong>Message:</strong> ${msg ? msg : "<em>Default sweet wish will be used if left blank</em>"}`;
 
-      const payload = { sender, recipient, message: msg, photoUrls: state.photoUrls };
+      const payload = {
+        sender,
+        recipient,
+        message: msg,
+        photoUrls: state.compressedPhotos,
+        musicChoice
+      };
+      state.lastPayload = payload;
+      shareResult.classList.add("hidden");
+      shareStatus.textContent = "";
+
       if (state.occasion === "birthday") {
         renderBirthdayStudio(payload);
       } else {
@@ -663,6 +777,103 @@
 
       previewReadyCard.classList.remove("hidden");
       previewReadyCard.scrollIntoView({ behavior: "smooth" });
+    });
+
+    generateLinkBtn.addEventListener("click", async () => {
+      if (!state.lastPayload) return;
+      generateLinkBtn.disabled = true;
+      shareStatus.textContent = "Saving celebration to D1...";
+
+      const themeId =
+        state.occasion === "valentine" ? state.activeValentineTheme : state.activeBirthdayTheme;
+
+      try {
+        const res = await fetch("/api/celebrations", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            occasion: state.occasion,
+            gender: state.gender,
+            themeId,
+            senderName: state.lastPayload.sender,
+            recipientName: state.lastPayload.recipient,
+            message: state.lastPayload.message,
+            musicChoice: state.lastPayload.musicChoice,
+            photos: state.compressedPhotos
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || "Failed to create link");
+
+        shareUrlText.textContent = data.url;
+        openLinkBtn.href = data.url;
+        shareResult.classList.remove("hidden");
+        shareStatus.textContent = "Saved! Admin notification queued via Resend.";
+      } catch (err) {
+        shareStatus.textContent = "Error: " + err.message;
+      } finally {
+        generateLinkBtn.disabled = false;
+      }
+    });
+
+    copyLinkBtn.addEventListener("click", async () => {
+      const url = shareUrlText.textContent;
+      if (!url) return;
+      try {
+        await navigator.clipboard.writeText(url);
+        copyLinkBtn.textContent = "Copied!";
+        setTimeout(() => (copyLinkBtn.textContent = "Copy Link"), 1800);
+      } catch {
+        alert("Copy this link: " + url);
+      }
+    });
+
+    // Viewer mode when opening /?c=<id>
+    async function loadSharedCelebration() {
+      const params = new URLSearchParams(window.location.search);
+      const id = params.get("c");
+      if (!id) return;
+
+      studioSection.classList.add("hidden");
+      createNewBtn.classList.remove("hidden");
+      viewerSection.classList.remove("hidden");
+      viewerStage.innerHTML = "<p>Loading your 48-hour celebration...</p>";
+
+      try {
+        const res = await fetch(`/api/celebrations/${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (!res.ok) {
+          viewerStage.innerHTML = `<h3>⏳ Link Unavailable</h3><p>${data.error || "This celebration has expired or does not exist."}</p>`;
+          return;
+        }
+
+        applyThemeClass(data.occasion, data.gender);
+        const payload = {
+          sender: data.senderName,
+          recipient: data.recipientName,
+          message: data.message,
+          photoUrls: data.photos || []
+        };
+
+        if (data.occasion === "valentine" && window.CelebrationValentineThemes) {
+          const api = window.CelebrationValentineThemes;
+          viewerStage.innerHTML = api.renderThemeStage(data.themeId, payload);
+          api.bindStageInteractions(viewerStage, payload, burstConfetti);
+        } else if (window.CelebrationBirthdayThemes) {
+          const api = window.CelebrationBirthdayThemes;
+          viewerStage.innerHTML = api.renderThemeStage(data.themeId, payload);
+          api.bindStageInteractions(viewerStage, payload, burstConfetti);
+        }
+
+        const remainingHrs = Math.max(0, Math.round((data.expiresAt - Date.now()) / (1000 * 60 * 60)));
+        viewerExpiry.textContent = `Private link auto-expires in ~${remainingHrs} hour(s).`;
+      } catch {
+        viewerStage.innerHTML = "<h3>Could not load celebration</h3><p>Please try again in a moment.</p>";
+      }
+    }
+
+    createNewBtn.addEventListener("click", () => {
+      window.location.href = window.location.pathname;
     });
 
     const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 659.25, 523.25];
@@ -701,6 +912,8 @@
         clearInterval(musicTimer);
       }
     });
+
+    loadSharedCelebration();
   </script>
 </body>
 </html>
