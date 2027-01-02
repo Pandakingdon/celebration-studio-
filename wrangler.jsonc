@@ -5,5 +5,12 @@
   "assets": {
     "directory": "./",
     "binding": "ASSETS"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "celebration-studio-db",
+      "database_id": "29c8a229-6ec0-4015-99a4-17f7610e7a54"
+    }
+  ]
 }
