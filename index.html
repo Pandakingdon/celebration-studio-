@@ -3,10 +3,494 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Celebration Studio</title>
+  <title>AI Celebration Studio</title>
+  <style>
+    :root {
+      --bg: #fff9f2;
+      --card: #ffffff;
+      --text: #3a2d32;
+      --muted: #7a6870;
+      --accent: #ff7aa2;
+      --accent-soft: #ffe6ee;
+      --border: #f0dfe5;
+      --shadow: 0 10px 30px rgba(80, 40, 55, 0.08);
+    }
+
+    body.theme-birthday-boy {
+      --bg: #f0f7ff;
+      --accent: #3b82f6;
+      --accent-soft: #dbeafe;
+      --border: #c7dfff;
+    }
+
+    body.theme-birthday-girl {
+      --bg: #fff4f8;
+      --accent: #ec4899;
+      --accent-soft: #fce7f3;
+      --border: #f9cfe5;
+    }
+
+    body.theme-valentine {
+      --bg: #fff1f2;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --border: #fecdd3;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.35s ease;
+      min-height: 100vh;
+    }
+
+    .floating-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      opacity: 0.45;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: 22px;
+      animation: floatUp 9s infinite ease-in-out;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(15px) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(8deg); }
+      100% { transform: translateY(15px) rotate(0deg); }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .music-btn {
+      border: 1.5px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 18px 10px 24px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+      line-height: 1.2;
+    }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .choice-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .choice-btn {
+      border: 2px solid var(--border);
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .choice-btn .emoji {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 6px;
+    }
+
+    .choice-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .hidden { display: none !important; }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      background: #fff;
+    }
+
+    input[type="text"]:focus, textarea:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    textarea { resize: vertical; min-height: 82px; }
+
+    .hint {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .photo-preview {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .photo-thumb {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+    }
+
+    .primary-btn {
+      width: 100%;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 15px 20px;
+      border-radius: 16px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .summary-box {
+      background: var(--accent-soft);
+      border-radius: 16px;
+      padding: 14px;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .theme-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
-  <h1>Celebration Studio</h1>
-  <p>Coming soon — Phase 1 setup complete.</p>
+  <div class="floating-bg" aria-hidden="true">
+    <span class="float-item" style="left:8%;top:12%;animation-delay:0s;">✨</span>
+    <span class="float-item" style="left:84%;top:18%;animation-delay:1.5s;">💖</span>
+    <span class="float-item" style="left:16%;top:62%;animation-delay:3s;">🎈</span>
+    <span class="float-item" style="left:82%;top:70%;animation-delay:2.2s;">🌸</span>
+    <span class="float-item" style="left:50%;top:85%;animation-delay:4s;">⭐</span>
+  </div>
+
+  <div class="container">
+    <div class="topbar">
+      <div class="brand">🎀 AI Celebration Studio</div>
+      <button type="button" class="music-btn" id="musicToggle">🔇 Soft Music: Off</button>
+    </div>
+
+    <div class="hero">
+      <h1>Create a Cute Surprise Website in Minutes</h1>
+      <p>Enter names, add up to 5 real photos, pick a vibe, and share a private link valid for 48 hours.</p>
+    </div>
+
+    <div class="card">
+      <p class="section-title">1. Choose the occasion</p>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn" id="btnBirthday">
+          <span class="emoji">🎂</span>
+          Birthday
+        </button>
+        <button type="button" class="choice-btn" id="btnValentine">
+          <span class="emoji">🌹</span>
+          Valentine's Day
+        </button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="genderCard">
+      <p class="section-title">2. Choose the Birthday atmosphere</p>
+      <div class="choice-grid">
+        <button type="button" class="choice-btn" id="btnGirl">
+          <span class="emoji">🌸</span>
+          Girl (Soft Pink)
+        </button>
+        <button type="button" class="choice-btn" id="btnBoy">
+          <span class="emoji">💙</span>
+          Boy (Cool Blue)
+        </button>
+      </div>
+    </div>
+
+    <form class="card hidden" id="detailsForm">
+      <p class="section-title">3. Personalise your surprise</p>
+
+      <div class="field">
+        <label for="senderName">Your name (Who is sending this?)</label>
+        <input type="text" id="senderName" placeholder="e.g. Rahul" required />
+      </div>
+
+      <div class="field">
+        <label for="recipientName">Their name (Who is this for?)</label>
+        <input type="text" id="recipientName" placeholder="e.g. Ananya" required />
+      </div>
+
+      <div class="field">
+        <label for="photoUpload">Upload photos (optional, max 5 real photos)</label>
+        <input type="file" id="photoUpload" accept="image/*" multiple />
+        <div class="hint">Your real photos stay untouched—we'll arrange them inside cute frames.</div>
+        <div class="photo-preview" id="photoPreview"></div>
+      </div>
+
+      <div class="field">
+        <label for="musicChoice">Background music</label>
+        <select id="musicChoice">
+          <option value="auto-soft">Auto-select pleasant soft instrumental</option>
+          <option value="music-box">Cute Music Box Lullaby</option>
+          <option value="warm-piano">Warm Acoustic Piano</option>
+          <option value="romantic-strings">Soft Romantic Strings</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="messageInput">Personal message (optional)</label>
+        <textarea id="messageInput" placeholder="Leave blank and our AI will write a sweet personalised wish for you!"></textarea>
+      </div>
+
+      <button type="submit" class="primary-btn">Continue to Theme Preview Studio →</button>
+    </form>
+
+    <div class="card hidden" id="previewReadyCard">
+      <p class="section-title">Ready for Phase 3 &amp; 4: Theme Preview Studio</p>
+      <div class="summary-box" id="summaryContent"></div>
+      <div class="theme-list" id="themeList"></div>
+      <div class="hint" style="margin-top:12px;">
+        Links created on the full platform will remain live for exactly 48 hours and then auto-expire.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const state = { occasion: null, gender: null, photos: [] };
+    let audioCtx = null;
+    let musicTimer = null;
+    let musicPlaying = false;
+
+    const btnBirthday = document.getElementById("btnBirthday");
+    const btnValentine = document.getElementById("btnValentine");
+    const genderCard = document.getElementById("genderCard");
+    const btnGirl = document.getElementById("btnGirl");
+    const btnBoy = document.getElementById("btnBoy");
+    const detailsForm = document.getElementById("detailsForm");
+    const photoUpload = document.getElementById("photoUpload");
+    const photoPreview = document.getElementById("photoPreview");
+    const previewReadyCard = document.getElementById("previewReadyCard");
+    const summaryContent = document.getElementById("summaryContent");
+    const themeList = document.getElementById("themeList");
+    const musicToggle = document.getElementById("musicToggle");
+
+    function updateThemeClass() {
+      document.body.className = "";
+      if (state.occasion === "valentine") {
+        document.body.classList.add("theme-valentine");
+      } else if (state.occasion === "birthday" && state.gender === "boy") {
+        document.body.classList.add("theme-birthday-boy");
+      } else if (state.occasion === "birthday" && state.gender === "girl") {
+        document.body.classList.add("theme-birthday-girl");
+      }
+    }
+
+    btnBirthday.addEventListener("click", () => {
+      state.occasion = "birthday";
+      btnBirthday.classList.add("active");
+      btnValentine.classList.remove("active");
+      genderCard.classList.remove("hidden");
+      detailsForm.classList.toggle("hidden", !state.gender);
+      updateThemeClass();
+    });
+
+    btnValentine.addEventListener("click", () => {
+      state.occasion = "valentine";
+      state.gender = "girl";
+      btnValentine.classList.add("active");
+      btnBirthday.classList.remove("active");
+      genderCard.classList.add("hidden");
+      detailsForm.classList.remove("hidden");
+      updateThemeClass();
+    });
+
+    btnGirl.addEventListener("click", () => {
+      state.gender = "girl";
+      btnGirl.classList.add("active");
+      btnBoy.classList.remove("active");
+      detailsForm.classList.remove("hidden");
+      updateThemeClass();
+    });
+
+    btnBoy.addEventListener("click", () => {
+      state.gender = "boy";
+      btnBoy.classList.add("active");
+      btnGirl.classList.remove("active");
+      detailsForm.classList.remove("hidden");
+      updateThemeClass();
+    });
+
+    photoUpload.addEventListener("change", () => {
+      const files = Array.from(photoUpload.files || []).slice(0, 5);
+      if ((photoUpload.files || []).length > 5) {
+        alert("Maximum 5 photos allowed. Keeping the first 5.");
+      }
+      state.photos = files;
+      photoPreview.innerHTML = "";
+      files.forEach((file) => {
+        const img = document.createElement("img");
+        img.className = "photo-thumb";
+        img.alt = "Uploaded preview";
+        img.src = URL.createObjectURL(file);
+        photoPreview.appendChild(img);
+      });
+    });
+
+    detailsForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const sender = document.getElementById("senderName").value.trim();
+      const recipient = document.getElementById("recipientName").value.trim();
+      const msg = document.getElementById("messageInput").value.trim();
+      const music = document.getElementById("musicChoice").options[document.getElementById("musicChoice").selectedIndex].text;
+
+      const themes = state.occasion === "birthday"
+        ? ["Cozy Celebration", "Dreamland", "Royal Celebration", "Fun Factory", "Memory Lane"]
+        : ["Rose Garden", "Love Letter", "Forever Garden", "Love Carnival"];
+
+      summaryContent.innerHTML =
+        `<strong>From:</strong> ${sender} → <strong>To:</strong> ${recipient}<br>` +
+        `<strong>Occasion:</strong> ${state.occasion === "birthday" ? "Birthday (" + state.gender + ")" : "Valentine's Day"}<br>` +
+        `<strong>Photos added:</strong> ${state.photos.length} / 5<br>` +
+        `<strong>Music:</strong> ${music}<br>` +
+        `<strong>Message:</strong> ${msg ? msg : "<em>AI will generate a personalised wish in Phase 5</em>"}`;
+
+      themeList.innerHTML = themes.map((t) => `<span class="pill">${t}</span>`).join("");
+      previewReadyCard.classList.remove("hidden");
+      previewReadyCard.scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Simple gentle music-box loop that respects mobile autoplay rules
+    const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 659.25, 523.25];
+    let noteIndex = 0;
+
+    function playNote() {
+      if (!audioCtx || !musicPlaying) return;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = notes[noteIndex % notes.length];
+      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.06, audioCtx.currentTime + 0.05);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.6);
+      noteIndex++;
+    }
+
+    musicToggle.addEventListener("click", () => {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === "suspended") {
+        audioCtx.resume();
+      }
+      musicPlaying = !musicPlaying;
+      if (musicPlaying) {
+        musicToggle.textContent = "🔊 Soft Music: On";
+        playNote();
+        musicTimer = setInterval(playNote, 650);
+      } else {
+        musicToggle.textContent = "🔇 Soft Music: Off";
+        clearInterval(musicTimer);
+      }
+    });
+  </script>
 </body>
 </html>
