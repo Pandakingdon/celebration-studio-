@@ -3,38 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Celebration Studio</title>
+  <title>AI Celebration Studio — Preview &amp; Choose Style</title>
   <style>
     :root {
-      --bg: #fff9f2;
-      --card: #ffffff;
-      --text: #3a2d32;
-      --muted: #7a6870;
-      --accent: #ff7aa2;
-      --accent-soft: #ffe6ee;
-      --border: #f0dfe5;
-      --shadow: 0 10px 30px rgba(80, 40, 55, 0.08);
-    }
-
-    body.theme-birthday-boy {
-      --bg: #f0f7ff;
-      --accent: #3b82f6;
-      --accent-soft: #dbeafe;
-      --border: #c7dfff;
-    }
-
-    body.theme-birthday-girl {
-      --bg: #fff4f8;
-      --accent: #ec4899;
-      --accent-soft: #fce7f3;
-      --border: #f9cfe5;
-    }
-
-    body.theme-valentine {
-      --bg: #fff1f2;
-      --accent: #e11d48;
-      --accent-soft: #ffe4e6;
-      --border: #fecdd3;
+      --bg-dark: #160c24;
+      --bg-glow: #3b1c3e;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-solid: #241634;
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #f472b6;
+      --accent-2: #fb7185;
+      --teal: #0fd3a5;
     }
 
     * { box-sizing: border-box; }
@@ -42,357 +23,338 @@
     body {
       margin: 0;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top center, var(--bg-glow), var(--bg-dark) 62%);
       color: var(--text);
-      transition: background 0.35s ease;
       min-height: 100vh;
     }
 
-    .floating-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-      z-index: 0;
-      opacity: 0.45;
-    }
-
-    .float-item {
-      position: absolute;
-      font-size: 22px;
-      animation: floatUp 9s infinite ease-in-out;
-    }
-
-    @keyframes floatUp {
-      0% { transform: translateY(15px) rotate(0deg); }
-      50% { transform: translateY(-20px) rotate(8deg); }
-      100% { transform: translateY(15px) rotate(0deg); }
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 20px 16px 72px;
-    }
+    .hidden { display: none !important; }
 
     .topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 14px 16px;
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    .brand {
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
-    }
-
-    .music-btn, .secondary-btn {
-      border: 1.5px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      padding: 8px 14px;
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 12px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
     }
 
-    .hero {
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 4px 16px 32px;
+    }
+
+    .header-center {
       text-align: center;
-      padding: 18px 10px 24px;
+      margin-bottom: 18px;
     }
 
-    .hero h1 {
-      margin: 0 0 8px;
-      font-size: clamp(1.7rem, 4.5vw, 2.3rem);
-      line-height: 1.2;
+    .header-center h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      font-weight: 800;
     }
 
-    .hero p {
+    .header-center p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
-    .card {
+    .glass-card {
       background: var(--card);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 22px;
       padding: 20px;
-      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
       margin-bottom: 16px;
-    }
-
-    .section-title {
-      margin: 0 0 12px;
-      font-size: 1rem;
-      font-weight: 700;
     }
 
     .choice-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
+      margin-bottom: 14px;
     }
 
     .choice-btn {
-      border: 2px solid var(--border);
-      background: #fff;
+      border: 1.5px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
       border-radius: 16px;
-      padding: 16px 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      padding: 14px 12px;
       font-weight: 700;
-      font-size: 0.98rem;
-      color: var(--text);
-    }
-
-    .choice-btn .emoji {
-      display: block;
-      font-size: 1.8rem;
-      margin-bottom: 6px;
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: 0.2s ease;
     }
 
     .choice-btn.active {
       border-color: var(--accent);
-      background: var(--accent-soft);
-      transform: translateY(-2px);
+      background: rgba(244, 114, 182, 0.22);
     }
 
-    .hidden { display: none !important; }
+    .choice-btn .emoji {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+    }
 
-    .field { margin-bottom: 14px; }
+    .field { margin-bottom: 12px; }
 
     label {
       display: block;
+      font-size: 0.85rem;
       font-weight: 600;
-      font-size: 0.9rem;
-      margin-bottom: 6px;
+      color: var(--muted);
+      margin-bottom: 5px;
     }
 
     input[type="text"], textarea, select {
       width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
+      padding: 11px 13px;
       border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 10, 26, 0.65);
+      color: #fff;
       font-size: 0.95rem;
       font-family: inherit;
       outline: none;
-      background: #fff;
     }
 
     input[type="text"]:focus, textarea:focus, select:focus {
       border-color: var(--accent);
     }
 
-    textarea { resize: vertical; min-height: 82px; }
+    textarea { min-height: 76px; resize: vertical; }
 
     .hint {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
       margin-top: 4px;
     }
 
     .photo-preview {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(78px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
     .photo-thumb {
       width: 100%;
       aspect-ratio: 1;
       object-fit: cover;
-      border-radius: 12px;
-      border: 2px solid var(--border);
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
     }
 
-    .primary-btn {
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0 18px;
+    }
+
+    .phone-frame {
+      position: relative;
+      width: min(300px, 82vw);
+      aspect-ratio: 9 / 15.8;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #1e1130;
+    }
+
+    .phone-controls {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      display: flex;
+      gap: 6px;
+      z-index: 5;
+    }
+
+    .phone-ctrl-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(0, 0, 0, 0.52);
+      color: #fff;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .phone-screen {
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+      padding: 44px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      color: #fff;
+      transition: background 0.35s ease;
+    }
+
+    .bg-cute-sweet {
+      background: linear-gradient(180deg, #5a1842, #9d2463 55%, #db2777);
+    }
+    .bg-miles-apart {
+      background: linear-gradient(180deg, #1b1536, #312154 55%, #be4f68);
+    }
+    .bg-sky-lanterns {
+      background: linear-gradient(180deg, #271546, #7c3b6f 48%, #f28482 82%, #3d2459);
+    }
+    .bg-classic {
+      background: linear-gradient(180deg, #2e1d36, #6b3b52 55%, #b47b38);
+    }
+    .bg-arcade {
+      background: linear-gradient(180deg, #0f172a, #1e1b4b 55%, #4c1d95);
+    }
+    .bg-val-rose {
+      background: linear-gradient(180deg, #4c0519, #881337 55%, #be123c);
+    }
+    .bg-val-letter {
+      background: linear-gradient(180deg, #5c162e, #9f1239 60%, #e11d48);
+    }
+
+    /* Interactive story engine styles */
+    .story-dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 10px; }
+    .dot { width: 8px; height: 8px; border-radius: 999px; background: rgba(255, 255, 255, 0.35); }
+    .dot.on { width: 20px; background: #fff; }
+    .story-arena {
+      position: relative;
+      min-height: 360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .story-big { font-size: 3rem; }
+    .story-heading { font-size: 1.15rem; font-weight: 800; }
+    .story-sub { font-size: 0.85rem; opacity: 0.92; }
+    .gate-btns, .balloon-field, .gift-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .story-yes { border: none; background: #22c55e; color: #fff; padding: 10px 18px; border-radius: 999px; font-weight: 800; cursor: pointer; }
+    .story-no { border: 1px solid rgba(255, 255, 255, 0.4); background: rgba(0, 0, 0, 0.35); color: #fff; padding: 10px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .balloon-chip, .gift-pick { border: none; background: rgba(255, 255, 255, 0.22); color: inherit; font-size: 1.5rem; padding: 8px 10px; border-radius: 14px; cursor: pointer; }
+    .cake-tap { border: none; background: transparent; font-size: 3.2rem; cursor: pointer; }
+    .story-next { margin-top: 8px; border: 1px solid rgba(255, 255, 255, 0.45); background: rgba(0, 0, 0, 0.32); color: #fff; padding: 8px 16px; border-radius: 999px; font-weight: 700; cursor: pointer; }
+    .story-quote { margin: 4px 0; font-style: italic; font-size: 0.9rem; line-height: 1.45; }
+    .story-photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; width: 100%; }
+    .story-photos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+
+    .style-carousel {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .style-chip {
+      border: 1.5px solid var(--border);
+      background: #221433;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s ease;
+    }
+
+    .style-chip.active {
+      border-color: var(--accent);
+      background: rgba(244, 114, 182, 0.22);
+      box-shadow: 0 0 0 2px rgba(244, 114, 182, 0.25);
+    }
+
+    .teal-strip {
+      background: linear-gradient(90deg, #00c9a7, #0fd3a5);
+      color: #062b24;
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      margin: 14px 0 0;
+    }
+
+    .teal-strip strong {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .cta-area {
+      text-align: center;
+      padding: 20px 16px 36px;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .cta-btn {
       width: 100%;
       border: none;
-      background: var(--accent);
+      border-radius: 999px;
+      padding: 15px 24px;
+      font-size: 1.05rem;
+      font-weight: 800;
       color: #fff;
-      padding: 15px 20px;
-      border-radius: 16px;
-      font-size: 1rem;
-      font-weight: 700;
+      background: linear-gradient(90deg, #ec4899, #fb7185);
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+      box-shadow: 0 12px 30px rgba(236, 72, 153, 0.35);
     }
 
-    .primary-btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .cta-btn:disabled { opacity: 0.65; cursor: not-allowed; }
 
-    .summary-box {
-      background: var(--accent-soft);
+    .share-box {
+      margin-top: 14px;
+      background: var(--card-solid);
+      border: 1.5px solid var(--accent);
       border-radius: 16px;
       padding: 14px;
-      font-size: 0.9rem;
-      line-height: 1.5;
-      margin-bottom: 14px;
-    }
-
-    .theme-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-
-    .theme-tab {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 9px 13px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .theme-tab.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-
-    .share-bar {
-      margin-top: 14px;
-      padding-top: 14px;
-      border-top: 1.5px dashed var(--border);
-    }
-
-    .share-result {
-      margin-top: 10px;
-      background: #fff;
-      border: 1.5px solid var(--accent);
-      border-radius: 14px;
-      padding: 12px;
+      text-align: left;
       word-break: break-all;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .share-row {
+    .share-actions {
       display: flex;
       gap: 8px;
-      margin-top: 8px;
+      margin-top: 10px;
       flex-wrap: wrap;
     }
 
-    /* Birthday theme stages */
-    .bday-stage {
-      border-radius: 20px;
-      padding: 20px;
-      border: 1.5px solid var(--border);
-      background: #fffaf5;
-    }
-    .stage-cozy { background: linear-gradient(180deg, #fff6ec, #ffe8d6); }
-    .stage-dream { background: linear-gradient(180deg, #eef2ff, #fae8ff); }
-    .stage-royal { background: linear-gradient(180deg, #fffbeb, #fef3c7); }
-    .stage-factory { background: linear-gradient(180deg, #ecfeff, #fce7f3); }
-    .stage-memory { background: linear-gradient(180deg, #fdf4ff, #fff1f2); }
-
-    .bday-chip {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: #fff;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-    .bday-header h3 { margin: 0 0 6px; font-size: 1.35rem; }
-    .bday-msg { margin: 0 0 14px; color: var(--muted); }
-
-    .candles, .lantern-row, .gift-grid, .album-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      margin: 12px 0;
-    }
-
-    .candle, .lantern-btn, .gift-box, .royal-btn, .album-btn {
-      border: 1.5px solid var(--border);
-      background: #fff;
-      color: var(--text);
-      padding: 10px 14px;
-      border-radius: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .candle span { margin-left: 4px; }
-    .cake-base, .wish-banner, .royal-banner {
-      text-align: center;
+    .error-text {
+      color: #fda4af;
+      font-size: 0.88rem;
+      margin-top: 10px;
       font-weight: 600;
-      font-size: 0.92rem;
-      margin-top: 8px;
     }
-
-    .gift-box.opened {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-    }
-
-    .bday-photo-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .bday-frame {
-      margin: 0;
-      background: #fff;
-      padding: 6px;
-      border-radius: 14px;
-      border: 2px solid #fff;
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
-    .bday-frame img {
-      width: 100%;
-      aspect-ratio: 1;
-      object-fit: cover;
-      border-radius: 10px;
-      display: block;
-    }
-    .bday-frame figcaption {
-      font-size: 0.75rem;
-      color: var(--muted);
-      margin-top: 4px;
-    }
-
-    .album-main { max-width: 260px; margin: 0 auto; }
-
-    /* Valentine theme stages */
-    .val-stage { border-radius: 20px; padding: 20px; border: 1.5px solid var(--border); background: #fff5f7; }
-    .stage-rose { background: linear-gradient(180deg, #ffe4e6, #fecdd3); }
-    .stage-letter { background: linear-gradient(180deg, #fff1f2, #fce7f3); }
-    .stage-forever { background: linear-gradient(180deg, #fdf2f8, #ffe4e6); }
-    .stage-carnival { background: linear-gradient(180deg, #ffe4e6, #fae8ff); }
-    .val-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
-    .val-header h3 { margin: 0 0 6px; font-size: 1.35rem; }
-    .val-msg { margin: 0 0 14px; color: var(--muted); }
-    .val-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; }
-    .val-btn { border: 1.5px solid var(--border); background: #fff; color: var(--text); padding: 10px 14px; border-radius: 14px; font-weight: 700; cursor: pointer; }
-    .val-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .val-status, .val-empty-photo { text-align: center; font-weight: 600; font-size: 0.92rem; margin-top: 8px; }
-    .letter-box { background: #fff; border-radius: 16px; padding: 16px; text-align: center; border: 1.5px dashed var(--accent); }
-    .letter-body { margin-top: 12px; font-size: 1rem; line-height: 1.6; }
-    .val-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 14px; }
-    .val-frame { margin: 0; background: #fff; padding: 6px; border-radius: 14px; text-align: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
-    .val-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
-    .val-frame figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
 
     .confetti-piece {
       position: fixed;
@@ -414,189 +376,187 @@
   </style>
 </head>
 <body>
-  <div class="floating-bg" aria-hidden="true">
-    <span class="float-item" style="left:8%;top:12%;animation-delay:0s;">✨</span>
-    <span class="float-item" style="left:84%;top:18%;animation-delay:1.5s;">💖</span>
-    <span class="float-item" style="left:16%;top:62%;animation-delay:3s;">🎈</span>
-    <span class="float-item" style="left:82%;top:70%;animation-delay:2.2s;">🌸</span>
-    <span class="float-item" style="left:50%;top:85%;animation-delay:4s;">⭐</span>
+  <div class="topbar">
+    <button type="button" class="icon-btn" id="backBtn">← Studio</button>
+    <button type="button" class="icon-btn" id="musicToggle">🔇 Music Off</button>
   </div>
 
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">🎀 AI Celebration Studio</div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="secondary-btn hidden" id="createNewBtn">+ Create New</button>
-        <button type="button" class="music-btn" id="musicToggle">🔇 Soft Music: Off</button>
-      </div>
+  <div class="wrap" id="setupView">
+    <div class="header-center">
+      <h1>🎀 AI Celebration Studio</h1>
+      <p>Personalise your card, then play &amp; preview inside a live mobile stage.</p>
     </div>
 
-    <div id="viewerSection" class="card hidden">
-      <div id="viewerStage"></div>
-      <div class="hint" id="viewerExpiry" style="margin-top:12px;"></div>
-    </div>
-
-    <div id="studioSection">
-      <div class="hero">
-        <h1>Create a Cute Surprise Website in Minutes</h1>
-        <p>Enter names, add up to 5 real photos, pick a vibe, and share a private link valid for 48 hours.</p>
+    <form class="glass-card" id="setupForm">
+      <div class="choice-grid">
+        <button type="button" class="choice-btn active" id="btnBirthday">
+          <span class="emoji">🎂</span>
+          Birthday
+        </button>
+        <button type="button" class="choice-btn" id="btnValentine">
+          <span class="emoji">🌹</span>
+          Valentine's Day
+        </button>
       </div>
 
-      <div class="card">
-        <p class="section-title">1. Choose the occasion</p>
-        <div class="choice-grid">
-          <button type="button" class="choice-btn" id="btnBirthday">
-            <span class="emoji">🎂</span>
-            Birthday
-          </button>
-          <button type="button" class="choice-btn" id="btnValentine">
-            <span class="emoji">🌹</span>
-            Valentine's Day
-          </button>
-        </div>
+      <div class="choice-grid" id="genderRow">
+        <button type="button" class="choice-btn active" id="btnGirl">🌸 Girl</button>
+        <button type="button" class="choice-btn" id="btnBoy">💙 Boy</button>
       </div>
 
-      <div class="card hidden" id="genderCard">
-        <p class="section-title">2. Choose the Birthday atmosphere</p>
-        <div class="choice-grid">
-          <button type="button" class="choice-btn" id="btnGirl">
-            <span class="emoji">🌸</span>
-            Girl (Soft Pink)
-          </button>
-          <button type="button" class="choice-btn" id="btnBoy">
-            <span class="emoji">💙</span>
-            Boy (Cool Blue)
-          </button>
-        </div>
+      <div class="field">
+        <label for="senderName">Your Name</label>
+        <input type="text" id="senderName" placeholder="e.g. Rahul" required />
       </div>
 
-      <form class="card hidden" id="detailsForm">
-        <p class="section-title">3. Personalise your surprise</p>
+      <div class="field">
+        <label for="recipientName">Their Name</label>
+        <input type="text" id="recipientName" placeholder="e.g. Ananya" required />
+      </div>
 
-        <div class="field">
-          <label for="senderName">Your name (Who is sending this?)</label>
-          <input type="text" id="senderName" placeholder="e.g. Rahul" required />
-        </div>
+      <div class="field">
+        <label for="photoUpload">Photos (optional, max 5 real photos)</label>
+        <input type="file" id="photoUpload" accept="image/*" multiple />
+        <div class="hint" id="photoStatus">Auto-compressed for fast, free D1 storage.</div>
+        <div class="photo-preview" id="photoPreview"></div>
+      </div>
 
-        <div class="field">
-          <label for="recipientName">Their name (Who is this for?)</label>
-          <input type="text" id="recipientName" placeholder="e.g. Ananya" required />
-        </div>
+      <div class="field">
+        <label for="messageInput">Personal Message (optional)</label>
+        <textarea id="messageInput" placeholder="Leave blank for a sweet default wish."></textarea>
+      </div>
 
-        <div class="field">
-          <label for="photoUpload">Upload photos (optional, max 5 real photos)</label>
-          <input type="file" id="photoUpload" accept="image/*" multiple />
-          <div class="hint" id="photoStatus">Photos are compressed in your browser before saving to D1 (free tier).</div>
-          <div class="photo-preview" id="photoPreview"></div>
-        </div>
+      <button type="submit" class="cta-btn">Preview &amp; Choose Style →</button>
+    </form>
+  </div>
 
-        <div class="field">
-          <label for="musicChoice">Background music</label>
-          <select id="musicChoice">
-            <option value="auto-soft">Auto-select pleasant soft instrumental</option>
-            <option value="music-box">Cute Music Box Lullaby</option>
-            <option value="warm-piano">Warm Acoustic Piano</option>
-            <option value="romantic-strings">Soft Romantic Strings</option>
-          </select>
-        </div>
+  <div id="previewView" class="hidden">
+    <div class="wrap">
+      <div class="header-center">
+        <h1>Preview &amp; Choose Style</h1>
+        <p>Pick a style — play the Yes/No gate, balloons, cake &amp; memories</p>
+      </div>
 
-        <div class="field">
-          <label for="messageInput">Personal message (optional)</label>
-          <textarea id="messageInput" placeholder="Leave blank and we'll craft a sweet personalised wish for you!"></textarea>
-        </div>
-
-        <button type="submit" class="primary-btn">Continue to Theme Preview Studio →</button>
-      </form>
-
-      <div class="card hidden" id="previewReadyCard">
-        <p class="section-title">Theme Preview Studio</p>
-        <div class="summary-box" id="summaryContent"></div>
-        <div class="theme-tabs" id="themeTabs"></div>
-        <div id="themeStageContainer"></div>
-
-        <div class="share-bar">
-          <button type="button" class="primary-btn" id="generateLinkBtn">🔗 Create 48-Hour Share Link</button>
-          <div class="share-result hidden" id="shareResult">
-            <div><strong>Shareable Link (expires in 48 hours):</strong></div>
-            <div id="shareUrlText" style="margin-top:4px;"></div>
-            <div class="share-row">
-              <button type="button" class="secondary-btn" id="copyLinkBtn">Copy Link</button>
-              <a class="secondary-btn" id="openLinkBtn" href="#" target="_blank" rel="noopener" style="text-decoration:none;">Open Link ↗</a>
-            </div>
+      <div class="phone-wrap">
+        <div class="phone-frame">
+          <div class="phone-controls">
+            <button type="button" class="phone-ctrl-btn" id="phoneMuteBtn" title="Toggle music">🔊</button>
+            <button type="button" class="phone-ctrl-btn" id="phoneBurstBtn" title="Celebrate">✨</button>
           </div>
-          <div class="hint" id="shareStatus" style="margin-top:8px;"></div>
+          <div class="phone-screen bg-sky-lanterns" id="phoneScreen"></div>
+        </div>
+      </div>
+
+      <div class="style-carousel" id="styleCarousel"></div>
+    </div>
+
+    <div class="teal-strip">
+      <div><strong>Personal Link</strong>Active 48 hours</div>
+      <div><strong>5 Mini-Scenes</strong>Playable story</div>
+      <div><strong>100% Free</strong>No card required</div>
+    </div>
+
+    <div class="cta-area">
+      <button type="button" class="cta-btn" id="generateLinkBtn">Create Free 48-Hour Link</button>
+      <div class="hint" id="shareStatus" style="margin-top:8px;"></div>
+      <div class="error-text hidden" id="shareError"></div>
+      <div class="share-box hidden" id="shareBox">
+        <div><strong>Your private link is ready (48h):</strong></div>
+        <div id="shareUrlText" style="margin-top:4px;"></div>
+        <div class="share-actions">
+          <button type="button" class="icon-btn" id="copyLinkBtn">Copy Link</button>
+          <a class="icon-btn" id="openLinkBtn" href="#" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none;">Open Link ↗</a>
         </div>
       </div>
     </div>
   </div>
 
-  <script src="./themes-valentine.js"></script>
-  <script src="./themes-birthday.js"></script>
+  <div id="viewerView" class="wrap hidden">
+    <div class="phone-wrap">
+      <div class="phone-frame">
+        <div class="phone-screen bg-sky-lanterns" id="viewerScreen"></div>
+      </div>
+    </div>
+    <p class="hint" id="viewerExpiry" style="text-align:center;"></p>
+  </div>
+
+  <script src="./story-engine.js"></script>
   <script>
+    const BIRTHDAY_STYLES = [
+      { id: "cute-sweet", label: "💕 Cute & Sweet", bg: "bg-cute-sweet" },
+      { id: "miles-apart", label: "💌 Miles Apart", bg: "bg-miles-apart" },
+      { id: "sky-lanterns", label: "🏮 Sky Lanterns", bg: "bg-sky-lanterns" },
+      { id: "classic", label: "✨ Classic", bg: "bg-classic" },
+      { id: "arcade", label: "🎮 Arcade", bg: "bg-arcade" }
+    ];
+
+    const VALENTINE_STYLES = [
+      { id: "rose-garden", label: "🌹 Rose Garden", bg: "bg-val-rose" },
+      { id: "love-letter", label: "💌 Love Letter", bg: "bg-val-letter" },
+      { id: "sky-lanterns", label: "✨ Starry Wish", bg: "bg-sky-lanterns" },
+      { id: "miles-apart", label: "💕 Always Yours", bg: "bg-miles-apart" }
+    ];
+
     const state = {
-      occasion: null,
-      gender: null,
-      photoUrls: [],
-      compressedPhotos: [],
-      activeBirthdayTheme: "cozy-celebration",
-      activeValentineTheme: "rose-garden",
-      lastPayload: null
+      occasion: "birthday",
+      gender: "girl",
+      themeId: "sky-lanterns",
+      sender: "",
+      recipient: "",
+      message: "",
+      photos: []
     };
+
     let audioCtx = null;
     let musicTimer = null;
     let musicPlaying = false;
 
+    const setupView = document.getElementById("setupView");
+    const previewView = document.getElementById("previewView");
+    const viewerView = document.getElementById("viewerView");
+    const backBtn = document.getElementById("backBtn");
     const btnBirthday = document.getElementById("btnBirthday");
     const btnValentine = document.getElementById("btnValentine");
-    const genderCard = document.getElementById("genderCard");
+    const genderRow = document.getElementById("genderRow");
     const btnGirl = document.getElementById("btnGirl");
     const btnBoy = document.getElementById("btnBoy");
-    const detailsForm = document.getElementById("detailsForm");
+    const setupForm = document.getElementById("setupForm");
     const photoUpload = document.getElementById("photoUpload");
     const photoPreview = document.getElementById("photoPreview");
     const photoStatus = document.getElementById("photoStatus");
-    const previewReadyCard = document.getElementById("previewReadyCard");
-    const summaryContent = document.getElementById("summaryContent");
-    const themeTabs = document.getElementById("themeTabs");
-    const themeStageContainer = document.getElementById("themeStageContainer");
-    const musicToggle = document.getElementById("musicToggle");
+    const phoneScreen = document.getElementById("phoneScreen");
+    const styleCarousel = document.getElementById("styleCarousel");
     const generateLinkBtn = document.getElementById("generateLinkBtn");
-    const shareResult = document.getElementById("shareResult");
+    const shareStatus = document.getElementById("shareStatus");
+    const shareError = document.getElementById("shareError");
+    const shareBox = document.getElementById("shareBox");
     const shareUrlText = document.getElementById("shareUrlText");
     const copyLinkBtn = document.getElementById("copyLinkBtn");
     const openLinkBtn = document.getElementById("openLinkBtn");
-    const shareStatus = document.getElementById("shareStatus");
-    const viewerSection = document.getElementById("viewerSection");
-    const viewerStage = document.getElementById("viewerStage");
+    const viewerScreen = document.getElementById("viewerScreen");
     const viewerExpiry = document.getElementById("viewerExpiry");
-    const studioSection = document.getElementById("studioSection");
-    const createNewBtn = document.getElementById("createNewBtn");
+    const musicToggle = document.getElementById("musicToggle");
+    const phoneMuteBtn = document.getElementById("phoneMuteBtn");
+    const phoneBurstBtn = document.getElementById("phoneBurstBtn");
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
 
     function burstConfetti() {
-      const colors = ["#ff7aa2", "#60a5fa", "#fbbf24", "#34d399", "#f472b6"];
+      const colors = ["#f472b6", "#fb7185", "#fde047", "#34d399", "#60a5fa"];
       for (let i = 0; i < 24; i++) {
         const el = document.createElement("div");
         el.className = "confetti-piece";
         el.style.left = Math.random() * 100 + "vw";
         el.style.background = colors[i % colors.length];
-        el.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+        el.style.animationDuration = 1.1 + Math.random() * 0.9 + "s";
         document.body.appendChild(el);
         setTimeout(() => el.remove(), 2200);
       }
     }
 
-    function applyThemeClass(occasion, gender) {
-      document.body.className = "";
-      if (occasion === "valentine") {
-        document.body.classList.add("theme-valentine");
-      } else if (occasion === "birthday" && gender === "boy") {
-        document.body.classList.add("theme-birthday-boy");
-      } else if (occasion === "birthday" && gender === "girl") {
-        document.body.classList.add("theme-birthday-girl");
-      }
-    }
-
-    function compressImageFile(file, maxSide = 900, quality = 0.72) {
+    function compressImageFile(file, maxSide = 640, quality = 0.62) {
       return new Promise((resolve, reject) => {
         const img = new Image();
         const url = URL.createObjectURL(file);
@@ -615,8 +575,7 @@
           const canvas = document.createElement("canvas");
           canvas.width = width;
           canvas.height = height;
-          const ctx = canvas.getContext("2d");
-          ctx.drawImage(img, 0, 0, width, height);
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
           resolve(canvas.toDataURL("image/jpeg", quality));
         };
         img.onerror = reject;
@@ -626,166 +585,119 @@
 
     btnBirthday.addEventListener("click", () => {
       state.occasion = "birthday";
+      state.themeId = "sky-lanterns";
       btnBirthday.classList.add("active");
       btnValentine.classList.remove("active");
-      genderCard.classList.remove("hidden");
-      detailsForm.classList.toggle("hidden", !state.gender);
-      applyThemeClass(state.occasion, state.gender);
+      genderRow.classList.remove("hidden");
     });
 
     btnValentine.addEventListener("click", () => {
       state.occasion = "valentine";
-      state.gender = "girl";
+      state.themeId = "rose-garden";
       btnValentine.classList.add("active");
       btnBirthday.classList.remove("active");
-      genderCard.classList.add("hidden");
-      detailsForm.classList.remove("hidden");
-      applyThemeClass(state.occasion, state.gender);
+      genderRow.classList.add("hidden");
     });
 
     btnGirl.addEventListener("click", () => {
       state.gender = "girl";
       btnGirl.classList.add("active");
       btnBoy.classList.remove("active");
-      detailsForm.classList.remove("hidden");
-      applyThemeClass(state.occasion, state.gender);
     });
 
     btnBoy.addEventListener("click", () => {
       state.gender = "boy";
       btnBoy.classList.add("active");
       btnGirl.classList.remove("active");
-      detailsForm.classList.remove("hidden");
-      applyThemeClass(state.occasion, state.gender);
     });
 
     photoUpload.addEventListener("change", async () => {
       const files = Array.from(photoUpload.files || []).slice(0, 5);
-      if ((photoUpload.files || []).length > 5) {
-        alert("Maximum 5 photos allowed. Keeping the first 5.");
-      }
-      photoStatus.textContent = `Compressing ${files.length} photo(s)...`;
-      state.compressedPhotos = [];
-      state.photoUrls = [];
+      photoStatus.textContent = files.length ? `Compressing ${files.length} photo(s)...` : "Auto-compressed for fast, free D1 storage.";
+      state.photos = [];
       photoPreview.innerHTML = "";
-
       for (const file of files) {
         const dataUrl = await compressImageFile(file);
-        state.compressedPhotos.push(dataUrl);
-        state.photoUrls.push(dataUrl);
+        state.photos.push(dataUrl);
         const img = document.createElement("img");
         img.className = "photo-thumb";
-        img.alt = "Compressed preview";
         img.src = dataUrl;
         photoPreview.appendChild(img);
       }
-
-      const totalKb = Math.round(
-        state.compressedPhotos.reduce((sum, s) => sum + (s.length * 3) / 4, 0) / 1024
-      );
-      photoStatus.textContent = files.length
-        ? `${files.length} photo(s) compressed (~${totalKb} KB total) for free D1 storage.`
-        : "Photos are compressed in your browser before saving to D1 (free tier).";
-    });
-
-    function renderBirthdayStudio(payload) {
-      const api = window.CelebrationBirthdayThemes;
-      if (!api) return;
-
-      themeTabs.innerHTML = api.themes
-        .map(
-          (t) =>
-            `<button type="button" class="theme-tab ${t.id === state.activeBirthdayTheme ? "active" : ""}" data-id="${t.id}">${t.badge} ${t.name}</button>`
-        )
-        .join("");
-
-      const mountStage = () => {
-        themeStageContainer.innerHTML = api.renderThemeStage(state.activeBirthdayTheme, payload);
-        api.bindStageInteractions(themeStageContainer, payload, burstConfetti);
-      };
-
-      mountStage();
-
-      themeTabs.querySelectorAll(".theme-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeBirthdayTheme = btn.dataset.id;
-          themeTabs.querySelectorAll(".theme-tab").forEach((b) => b.classList.toggle("active", b === btn));
-          mountStage();
-        });
-      });
-    }
-
-    function renderValentineStudio(payload) {
-      const api = window.CelebrationValentineThemes;
-      if (!api) return;
-
-      themeTabs.innerHTML = api.themes
-        .map(
-          (t) =>
-            `<button type="button" class="theme-tab ${t.id === state.activeValentineTheme ? "active" : ""}" data-id="${t.id}">${t.badge} ${t.name}</button>`
-        )
-        .join("");
-
-      const mountStage = () => {
-        themeStageContainer.innerHTML = api.renderThemeStage(state.activeValentineTheme, payload);
-        api.bindStageInteractions(themeStageContainer, payload, burstConfetti);
-      };
-
-      mountStage();
-
-      themeTabs.querySelectorAll(".theme-tab").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.activeValentineTheme = btn.dataset.id;
-          themeTabs.querySelectorAll(".theme-tab").forEach((b) => b.classList.toggle("active", b === btn));
-          mountStage();
-        });
-      });
-    }
-
-    detailsForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const sender = document.getElementById("senderName").value.trim();
-      const recipient = document.getElementById("recipientName").value.trim();
-      const msg = document.getElementById("messageInput").value.trim();
-      const musicSelect = document.getElementById("musicChoice");
-      const musicChoice = musicSelect.value;
-      const musicLabel = musicSelect.options[musicSelect.selectedIndex].text;
-
-      summaryContent.innerHTML =
-        `<strong>From:</strong> ${sender} → <strong>To:</strong> ${recipient}<br>` +
-        `<strong>Occasion:</strong> ${state.occasion === "birthday" ? "Birthday (" + state.gender + ")" : "Valentine's Day"}<br>` +
-        `<strong>Photos added:</strong> ${state.compressedPhotos.length} / 5<br>` +
-        `<strong>Music:</strong> ${musicLabel}<br>` +
-        `<strong>Message:</strong> ${msg ? msg : "<em>Default sweet wish will be used if left blank</em>"}`;
-
-      const payload = {
-        sender,
-        recipient,
-        message: msg,
-        photoUrls: state.compressedPhotos,
-        musicChoice
-      };
-      state.lastPayload = payload;
-      shareResult.classList.add("hidden");
-      shareStatus.textContent = "";
-
-      if (state.occasion === "birthday") {
-        renderBirthdayStudio(payload);
-      } else {
-        renderValentineStudio(payload);
+      if (files.length) {
+        const kb = Math.round(state.photos.reduce((s, p) => s + (p.length * 3) / 4, 0) / 1024);
+        photoStatus.textContent = `${files.length} photo(s) ready (~${kb} KB total).`;
       }
-
-      previewReadyCard.classList.remove("hidden");
-      previewReadyCard.scrollIntoView({ behavior: "smooth" });
     });
+
+    function getActiveList() {
+      return state.occasion === "valentine" ? VALENTINE_STYLES : BIRTHDAY_STYLES;
+    }
+
+    function renderPhone(targetEl, data) {
+      const list = data.occasion === "valentine" ? VALENTINE_STYLES : BIRTHDAY_STYLES;
+      const style = list.find((s) => s.id === data.themeId) || list[0];
+      targetEl.className = `phone-screen ${style.bg}`;
+      if (window.CelebrationStoryEngine) {
+        window.CelebrationStoryEngine.mountStory(targetEl, data, burstConfetti);
+      } else {
+        targetEl.innerHTML = `<div class="story-heading">${escapeHtml(data.recipient)}</div>`;
+      }
+    }
+
+    function renderCarousel() {
+      const list = getActiveList();
+      styleCarousel.innerHTML = list
+        .map(
+          (s) =>
+            `<button type="button" class="style-chip ${s.id === state.themeId ? "active" : ""}" data-id="${s.id}">${s.label}</button>`
+        )
+        .join("");
+
+      styleCarousel.querySelectorAll(".style-chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.themeId = btn.dataset.id;
+          styleCarousel.querySelectorAll(".style-chip").forEach((b) => b.classList.toggle("active", b === btn));
+          renderPhone(phoneScreen, state);
+        });
+      });
+    }
+
+    setupForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      state.sender = document.getElementById("senderName").value.trim();
+      state.recipient = document.getElementById("recipientName").value.trim();
+      const rawMsg = document.getElementById("messageInput").value.trim();
+      state.message =
+        rawMsg ||
+        (state.occasion === "valentine"
+          ? `Every day feels brighter with you, ${state.recipient}.`
+          : `Wishing you the happiest birthday and brightest year ahead, ${state.recipient}!`);
+
+      setupView.classList.add("hidden");
+      previewView.classList.remove("hidden");
+      shareBox.classList.add("hidden");
+      shareError.classList.add("hidden");
+      shareStatus.textContent = "";
+      renderCarousel();
+      renderPhone(phoneScreen, state);
+    });
+
+    backBtn.addEventListener("click", () => {
+      if (new URLSearchParams(window.location.search).get("c")) {
+        window.location.href = window.location.pathname;
+        return;
+      }
+      previewView.classList.add("hidden");
+      setupView.classList.remove("hidden");
+    });
+
+    phoneBurstBtn.addEventListener("click", burstConfetti);
 
     generateLinkBtn.addEventListener("click", async () => {
-      if (!state.lastPayload) return;
       generateLinkBtn.disabled = true;
-      shareStatus.textContent = "Saving celebration to D1...";
-
-      const themeId =
-        state.occasion === "valentine" ? state.activeValentineTheme : state.activeBirthdayTheme;
+      shareError.classList.add("hidden");
+      shareStatus.textContent = "Saving your celebration...";
 
       try {
         const res = await fetch("/api/celebrations", {
@@ -794,23 +706,33 @@
           body: JSON.stringify({
             occasion: state.occasion,
             gender: state.gender,
-            themeId,
-            senderName: state.lastPayload.sender,
-            recipientName: state.lastPayload.recipient,
-            message: state.lastPayload.message,
-            musicChoice: state.lastPayload.musicChoice,
-            photos: state.compressedPhotos
+            themeId: state.themeId,
+            senderName: state.sender,
+            recipientName: state.recipient,
+            message: state.message,
+            musicChoice: "auto-soft",
+            photos: state.photos
           })
         });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "Failed to create link");
 
+        const text = await res.text();
+        let data = {};
+        try {
+          data = text ? JSON.parse(text) : {};
+        } catch {
+          throw new Error("Server returned an empty response. Make sure worker.js is deployed in Cloudflare.");
+        }
+
+        if (!res.ok) throw new Error(data.error || `Save failed (${res.status})`);
         shareUrlText.textContent = data.url;
         openLinkBtn.href = data.url;
-        shareResult.classList.remove("hidden");
-        shareStatus.textContent = "Saved! Admin notification queued via Resend.";
+        shareBox.classList.remove("hidden");
+        shareStatus.textContent = "Saved! Your 48-hour link is live.";
+        burstConfetti();
       } catch (err) {
-        shareStatus.textContent = "Error: " + err.message;
+        shareStatus.textContent = "";
+        shareError.textContent = err.message;
+        shareError.classList.remove("hidden");
       } finally {
         generateLinkBtn.disabled = false;
       }
@@ -828,53 +750,36 @@
       }
     });
 
-    // Viewer mode when opening /?c=<id>
-    async function loadSharedCelebration() {
-      const params = new URLSearchParams(window.location.search);
-      const id = params.get("c");
+    async function loadShared() {
+      const id = new URLSearchParams(window.location.search).get("c");
       if (!id) return;
-
-      studioSection.classList.add("hidden");
-      createNewBtn.classList.remove("hidden");
-      viewerSection.classList.remove("hidden");
-      viewerStage.innerHTML = "<p>Loading your 48-hour celebration...</p>";
+      setupView.classList.add("hidden");
+      previewView.classList.add("hidden");
+      viewerView.classList.remove("hidden");
+      viewerScreen.innerHTML = `<p class="story-sub">Loading your celebration...</p>`;
 
       try {
         const res = await fetch(`/api/celebrations/${encodeURIComponent(id)}`);
-        const data = await res.json();
+        const text = await res.text();
+        const data = text ? JSON.parse(text) : {};
         if (!res.ok) {
-          viewerStage.innerHTML = `<h3>⏳ Link Unavailable</h3><p>${data.error || "This celebration has expired or does not exist."}</p>`;
+          viewerScreen.innerHTML = `<div class="story-big">⏳</div><div class="story-heading">Link Expired</div><p class="story-sub">${escapeHtml(data.error || "Not found.")}</p>`;
           return;
         }
-
-        applyThemeClass(data.occasion, data.gender);
-        const payload = {
+        renderPhone(viewerScreen, {
+          occasion: data.occasion,
+          themeId: data.themeId,
           sender: data.senderName,
           recipient: data.recipientName,
           message: data.message,
-          photoUrls: data.photos || []
-        };
-
-        if (data.occasion === "valentine" && window.CelebrationValentineThemes) {
-          const api = window.CelebrationValentineThemes;
-          viewerStage.innerHTML = api.renderThemeStage(data.themeId, payload);
-          api.bindStageInteractions(viewerStage, payload, burstConfetti);
-        } else if (window.CelebrationBirthdayThemes) {
-          const api = window.CelebrationBirthdayThemes;
-          viewerStage.innerHTML = api.renderThemeStage(data.themeId, payload);
-          api.bindStageInteractions(viewerStage, payload, burstConfetti);
-        }
-
-        const remainingHrs = Math.max(0, Math.round((data.expiresAt - Date.now()) / (1000 * 60 * 60)));
-        viewerExpiry.textContent = `Private link auto-expires in ~${remainingHrs} hour(s).`;
+          photos: data.photos || []
+        });
+        const hrs = Math.max(0, Math.round((data.expiresAt - Date.now()) / 3600000));
+        viewerExpiry.textContent = `Private link auto-expires in ~${hrs} hour(s).`;
       } catch {
-        viewerStage.innerHTML = "<h3>Could not load celebration</h3><p>Please try again in a moment.</p>";
+        viewerScreen.innerHTML = `<p class="story-sub">Could not load this celebration.</p>`;
       }
     }
-
-    createNewBtn.addEventListener("click", () => {
-      window.location.href = window.location.pathname;
-    });
 
     const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 659.25, 523.25];
     let noteIndex = 0;
@@ -895,25 +800,24 @@
       noteIndex++;
     }
 
-    musicToggle.addEventListener("click", () => {
-      if (!audioCtx) {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume();
-      }
+    function toggleMusic() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
       musicPlaying = !musicPlaying;
+      musicToggle.textContent = musicPlaying ? "🔊 Music On" : "🔇 Music Off";
+      phoneMuteBtn.textContent = musicPlaying ? "🔊" : "🔇";
       if (musicPlaying) {
-        musicToggle.textContent = "🔊 Soft Music: On";
         playNote();
         musicTimer = setInterval(playNote, 650);
       } else {
-        musicToggle.textContent = "🔇 Soft Music: Off";
         clearInterval(musicTimer);
       }
-    });
+    }
 
-    loadSharedCelebration();
+    musicToggle.addEventListener("click", toggleMusic);
+    phoneMuteBtn.addEventListener("click", toggleMusic);
+
+    loadShared();
   </script>
 </body>
 </html>
