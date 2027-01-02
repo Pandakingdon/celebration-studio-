@@ -347,6 +347,26 @@
 
     .album-main { max-width: 260px; margin: 0 auto; }
 
+    /* Valentine theme stages */
+    .val-stage { border-radius: 20px; padding: 20px; border: 1.5px solid var(--border); background: #fff5f7; }
+    .stage-rose { background: linear-gradient(180deg, #ffe4e6, #fecdd3); }
+    .stage-letter { background: linear-gradient(180deg, #fff1f2, #fce7f3); }
+    .stage-forever { background: linear-gradient(180deg, #fdf2f8, #ffe4e6); }
+    .stage-carnival { background: linear-gradient(180deg, #ffe4e6, #fae8ff); }
+    .val-chip { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #fff; font-size: 0.78rem; font-weight: 700; margin-bottom: 8px; }
+    .val-header h3 { margin: 0 0 6px; font-size: 1.35rem; }
+    .val-msg { margin: 0 0 14px; color: var(--muted); }
+    .val-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin: 12px 0; }
+    .val-btn { border: 1.5px solid var(--border); background: #fff; color: var(--text); padding: 10px 14px; border-radius: 14px; font-weight: 700; cursor: pointer; }
+    .val-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .val-status, .val-empty-photo { text-align: center; font-weight: 600; font-size: 0.92rem; margin-top: 8px; }
+    .letter-box { background: #fff; border-radius: 16px; padding: 16px; text-align: center; border: 1.5px dashed var(--accent); }
+    .letter-body { margin-top: 12px; font-size: 1rem; line-height: 1.6; }
+    .val-photo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; margin-top: 14px; }
+    .val-frame { margin: 0; background: #fff; padding: 6px; border-radius: 14px; text-align: center; box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08); }
+    .val-frame img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
+    .val-frame figcaption { font-size: 0.75rem; color: var(--muted); margin-top: 4px; }
+
     .confetti-piece {
       position: fixed;
       top: -12px;
@@ -463,9 +483,16 @@
     </div>
   </div>
 
+  <script src="./themes-valentine.js"></script>
   <script src="./themes-birthday.js"></script>
   <script>
-    const state = { occasion: null, gender: null, photoUrls: [], activeBirthdayTheme: "cozy-celebration" };
+    const state = {
+      occasion: null,
+      gender: null,
+      photoUrls: [],
+      activeBirthdayTheme: "cozy-celebration",
+      activeValentineTheme: "rose-garden"
+    };
     let audioCtx = null;
     let musicTimer = null;
     let musicPlaying = false;
@@ -586,6 +613,33 @@
       });
     }
 
+    function renderValentineStudio(payload) {
+      const api = window.CelebrationValentineThemes;
+      if (!api) return;
+
+      themeTabs.innerHTML = api.themes
+        .map(
+          (t) =>
+            `<button type="button" class="theme-tab ${t.id === state.activeValentineTheme ? "active" : ""}" data-id="${t.id}">${t.badge} ${t.name}</button>`
+        )
+        .join("");
+
+      const mountStage = () => {
+        themeStageContainer.innerHTML = api.renderThemeStage(state.activeValentineTheme, payload);
+        api.bindStageInteractions(themeStageContainer, payload, burstConfetti);
+      };
+
+      mountStage();
+
+      themeTabs.querySelectorAll(".theme-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeValentineTheme = btn.dataset.id;
+          themeTabs.querySelectorAll(".theme-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          mountStage();
+        });
+      });
+    }
+
     detailsForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const sender = document.getElementById("senderName").value.trim();
@@ -600,11 +654,11 @@
         `<strong>Music:</strong> ${music}<br>` +
         `<strong>Message:</strong> ${msg ? msg : "<em>AI will generate a personalised wish in Phase 5</em>"}`;
 
+      const payload = { sender, recipient, message: msg, photoUrls: state.photoUrls };
       if (state.occasion === "birthday") {
-        renderBirthdayStudio({ sender, recipient, message: msg, photoUrls: state.photoUrls });
+        renderBirthdayStudio(payload);
       } else {
-        themeTabs.innerHTML = "";
-        themeStageContainer.innerHTML = `<div class="summary-box">🌹 Valentine's Day themes (4 themes) are queued for Phase 4.</div>`;
+        renderValentineStudio(payload);
       }
 
       previewReadyCard.classList.remove("hidden");
