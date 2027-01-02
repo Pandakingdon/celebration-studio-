@@ -72,9 +72,9 @@
     .container {
       position: relative;
       z-index: 1;
-      max-width: 720px;
+      max-width: 760px;
       margin: 0 auto;
-      padding: 20px 16px 60px;
+      padding: 20px 16px 72px;
     }
 
     .topbar {
@@ -167,9 +167,7 @@
 
     .hidden { display: none !important; }
 
-    .field {
-      margin-bottom: 14px;
-    }
+    .field { margin-bottom: 14px; }
 
     label {
       display: block;
@@ -235,22 +233,136 @@
       padding: 14px;
       font-size: 0.9rem;
       line-height: 1.5;
+      margin-bottom: 14px;
     }
 
-    .theme-list {
+    .theme-tabs {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-bottom: 14px;
     }
 
-    .pill {
-      padding: 6px 12px;
+    .theme-tab {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    /* Birthday theme stages */
+    .bday-stage {
+      border-radius: 20px;
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      background: #fffaf5;
+    }
+    .stage-cozy { background: linear-gradient(180deg, #fff6ec, #ffe8d6); }
+    .stage-dream { background: linear-gradient(180deg, #eef2ff, #fae8ff); }
+    .stage-royal { background: linear-gradient(180deg, #fffbeb, #fef3c7); }
+    .stage-factory { background: linear-gradient(180deg, #ecfeff, #fce7f3); }
+    .stage-memory { background: linear-gradient(180deg, #fdf4ff, #fff1f2); }
+
+    .bday-chip {
+      display: inline-block;
+      padding: 4px 10px;
       border-radius: 999px;
       background: #fff;
-      border: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bday-header h3 { margin: 0 0 6px; font-size: 1.35rem; }
+    .bday-msg { margin: 0 0 14px; color: var(--muted); }
+
+    .candles, .lantern-row, .gift-grid, .album-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin: 12px 0;
+    }
+
+    .candle, .lantern-btn, .gift-box, .royal-btn, .album-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .candle span { margin-left: 4px; }
+    .cake-base, .wish-banner, .royal-banner {
+      text-align: center;
       font-weight: 600;
+      font-size: 0.92rem;
+      margin-top: 8px;
+    }
+
+    .gift-box.opened {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .bday-photo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .bday-frame {
+      margin: 0;
+      background: #fff;
+      padding: 6px;
+      border-radius: 14px;
+      border: 2px solid #fff;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+    .bday-frame img {
+      width: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      border-radius: 10px;
+      display: block;
+    }
+    .bday-frame figcaption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .album-main { max-width: 260px; margin: 0 auto; }
+
+    .confetti-piece {
+      position: fixed;
+      top: -12px;
+      width: 10px;
+      height: 14px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 99;
+      animation: fallConfetti 1.6s linear forwards;
+    }
+
+    @keyframes fallConfetti {
+      to {
+        transform: translateY(105vh) rotate(540deg);
+        opacity: 0;
+      }
     }
   </style>
 </head>
@@ -341,17 +453,19 @@
     </form>
 
     <div class="card hidden" id="previewReadyCard">
-      <p class="section-title">Ready for Phase 3 &amp; 4: Theme Preview Studio</p>
+      <p class="section-title">Theme Preview Studio</p>
       <div class="summary-box" id="summaryContent"></div>
-      <div class="theme-list" id="themeList"></div>
+      <div class="theme-tabs" id="themeTabs"></div>
+      <div id="themeStageContainer"></div>
       <div class="hint" style="margin-top:12px;">
-        Links created on the full platform will remain live for exactly 48 hours and then auto-expire.
+        Links created on the full platform remain live for 48 hours and then auto-expire.
       </div>
     </div>
   </div>
 
+  <script src="./themes-birthday.js"></script>
   <script>
-    const state = { occasion: null, gender: null, photos: [] };
+    const state = { occasion: null, gender: null, photoUrls: [], activeBirthdayTheme: "cozy-celebration" };
     let audioCtx = null;
     let musicTimer = null;
     let musicPlaying = false;
@@ -366,8 +480,22 @@
     const photoPreview = document.getElementById("photoPreview");
     const previewReadyCard = document.getElementById("previewReadyCard");
     const summaryContent = document.getElementById("summaryContent");
-    const themeList = document.getElementById("themeList");
+    const themeTabs = document.getElementById("themeTabs");
+    const themeStageContainer = document.getElementById("themeStageContainer");
     const musicToggle = document.getElementById("musicToggle");
+
+    function burstConfetti() {
+      const colors = ["#ff7aa2", "#60a5fa", "#fbbf24", "#34d399", "#f472b6"];
+      for (let i = 0; i < 24; i++) {
+        const el = document.createElement("div");
+        el.className = "confetti-piece";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.background = colors[i % colors.length];
+        el.style.animationDuration = (1.1 + Math.random() * 0.9) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2200);
+      }
+    }
 
     function updateThemeClass() {
       document.body.className = "";
@@ -420,16 +548,43 @@
       if ((photoUpload.files || []).length > 5) {
         alert("Maximum 5 photos allowed. Keeping the first 5.");
       }
-      state.photos = files;
+      state.photoUrls = files.map((file) => URL.createObjectURL(file));
       photoPreview.innerHTML = "";
-      files.forEach((file) => {
+      state.photoUrls.forEach((src) => {
         const img = document.createElement("img");
         img.className = "photo-thumb";
         img.alt = "Uploaded preview";
-        img.src = URL.createObjectURL(file);
+        img.src = src;
         photoPreview.appendChild(img);
       });
     });
+
+    function renderBirthdayStudio(payload) {
+      const api = window.CelebrationBirthdayThemes;
+      if (!api) return;
+
+      themeTabs.innerHTML = api.themes
+        .map(
+          (t) =>
+            `<button type="button" class="theme-tab ${t.id === state.activeBirthdayTheme ? "active" : ""}" data-id="${t.id}">${t.badge} ${t.name}</button>`
+        )
+        .join("");
+
+      const mountStage = () => {
+        themeStageContainer.innerHTML = api.renderThemeStage(state.activeBirthdayTheme, payload);
+        api.bindStageInteractions(themeStageContainer, payload, burstConfetti);
+      };
+
+      mountStage();
+
+      themeTabs.querySelectorAll(".theme-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.activeBirthdayTheme = btn.dataset.id;
+          themeTabs.querySelectorAll(".theme-tab").forEach((b) => b.classList.toggle("active", b === btn));
+          mountStage();
+        });
+      });
+    }
 
     detailsForm.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -438,23 +593,24 @@
       const msg = document.getElementById("messageInput").value.trim();
       const music = document.getElementById("musicChoice").options[document.getElementById("musicChoice").selectedIndex].text;
 
-      const themes = state.occasion === "birthday"
-        ? ["Cozy Celebration", "Dreamland", "Royal Celebration", "Fun Factory", "Memory Lane"]
-        : ["Rose Garden", "Love Letter", "Forever Garden", "Love Carnival"];
-
       summaryContent.innerHTML =
         `<strong>From:</strong> ${sender} → <strong>To:</strong> ${recipient}<br>` +
         `<strong>Occasion:</strong> ${state.occasion === "birthday" ? "Birthday (" + state.gender + ")" : "Valentine's Day"}<br>` +
-        `<strong>Photos added:</strong> ${state.photos.length} / 5<br>` +
+        `<strong>Photos added:</strong> ${state.photoUrls.length} / 5<br>` +
         `<strong>Music:</strong> ${music}<br>` +
         `<strong>Message:</strong> ${msg ? msg : "<em>AI will generate a personalised wish in Phase 5</em>"}`;
 
-      themeList.innerHTML = themes.map((t) => `<span class="pill">${t}</span>`).join("");
+      if (state.occasion === "birthday") {
+        renderBirthdayStudio({ sender, recipient, message: msg, photoUrls: state.photoUrls });
+      } else {
+        themeTabs.innerHTML = "";
+        themeStageContainer.innerHTML = `<div class="summary-box">🌹 Valentine's Day themes (4 themes) are queued for Phase 4.</div>`;
+      }
+
       previewReadyCard.classList.remove("hidden");
       previewReadyCard.scrollIntoView({ behavior: "smooth" });
     });
 
-    // Simple gentle music-box loop that respects mobile autoplay rules
     const notes = [523.25, 659.25, 783.99, 659.25, 587.33, 698.46, 659.25, 523.25];
     let noteIndex = 0;
 
